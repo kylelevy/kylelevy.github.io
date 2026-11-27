@@ -24,14 +24,98 @@ import deskbuddyClock from "/public/images/deskbuddy-clock.jpg";
 import deskbuddyWeather from "/public/images/deskbuddy-weather.jpg";
 import deskbuddyNotification from "/public/images/deskbuddy-notification.jpg";
 import deskbuddyWebUi from "/public/images/deskbuddy-web-ui.png";
+import espTrafficThumbnail from "/public/images/espTrafficThumbnail.jpg";
+import espTrafficHardware from "/public/images/espTrafficHardware.jpg";
+import espTrafficWebUI from "/public/images/espTrafficWebUI.png";
 
 
 export const products = [
   {
+    href: "",
+    title: "ESP32 Traffic Display Controller",
+    description:
+      "An ESP32-powered two-digit seven-segment display controller featuring wireless browser-based controls, customizable animations, event countdowns, and over-the-air firmware updates.",
+    thumbnail: espTrafficThumbnail,
+    images: [
+      espTrafficThumbnail,
+      espTrafficHardware,
+      espTrafficWebUI,
+    ],
+    stack: ["C++", "ESP32", "Arduino", "PlatformIO", "Wi-Fi", "REST API"],
+    slug: "espTraffic",
+    content: 
+  `
+  # ESP32 Network-Controlled Seven-Segment Display
+  **Embedded Systems & IoT Engineering Project**
+  
+  ## System Architecture & Overview
+  
+  This project involved the development of a network-connected, two-digit seven-segment display controller built around an ESP32-WROOM-32 microcontroller. The system provides wireless control of a 14-segment GPIO interface through a browser-based dashboard, allowing users to independently control display segments, render numerical values, execute animations, and configure event countdowns.
+  
+  The firmware implements a modular, non-blocking architecture integrating hardware abstraction, wireless networking, persistent configuration storage, time synchronization, and an HTTP-based REST API. The system also supports over-the-air (OTA) firmware updates, allowing software deployments without requiring physical access to the microcontroller.
+  
+  ---
+  
+  ## Key Technical Contributions
+  
+  ### Embedded Firmware & Hardware Abstraction
+  
+  * **Low-Level GPIO Control:** Developed a custom C++ display driver managing 14 independent GPIO outputs across two seven-segment digits. Implemented batched ESP32 GPIO register operations to minimize the number of hardware writes required to update the display.
+  
+  * **Display Abstraction:** Engineered a segment-mask representation that allows numerical glyphs, individual segments, and complete display states to be manipulated through a unified interface.
+  
+  * **Non-Blocking Firmware Architecture:** Structured the firmware around a cooperative runtime loop using \`millis()\`-based scheduling, allowing networking, display animations, request handling, and power management to operate concurrently without blocking delays.
+  
+  ### Display Control & Animation Engine
+  
+  * **Custom Animation Framework:** Developed a centralized display request manager supporting four animation patterns: flashing, sequential counting, figure-eight traversal, and configurable segment blinking.
+  
+  * **Request Management:** Implemented a priority-based display state machine with automatic request expiration, immediate command replacement, configurable execution timeouts, and system-level connection overlays.
+  
+  * **Optimized GPIO Updates:** Utilized ESP32 hardware GPIO set/clear registers to update multiple display outputs in batches rather than relying on individual \`digitalWrite()\` operations.
+  
+  ### Networking & Full-Stack Device Control
+  
+  * **Wi-Fi State Management:** Implemented a non-blocking Wi-Fi connection state machine supporting automatic reconnection, connection monitoring, and trial-based credential updates that revert to previously saved credentials when new network configurations fail.
+  
+  * **REST API Development:** Built a lightweight HTTP server with custom JSON serialization and parsing, exposing endpoints for display control, system monitoring, configuration management, and firmware updates.
+  
+  * **Browser-Based Control Interface:** Developed an embedded web dashboard served directly from the ESP32, providing interactive segment controls, numerical input, animation configuration, countdown management, and real-time device diagnostics.
+  
+  * **Local Network Discovery:** Integrated multicast DNS (mDNS), allowing users to access the controller through a human-readable local hostname without needing to determine its assigned IP address.
+  
+  ### Time Synchronization & Persistent Configuration
+  
+  * **NTP Clock Integration:** Implemented network time synchronization with configurable POSIX timezone support and automatic synchronization retries.
+  
+  * **Event Countdown System:** Developed a date-based countdown engine that calculates the remaining days until a configured event using local midnight boundaries and ceiling-based day calculations.
+  
+  * **Non-Volatile Configuration:** Integrated ESP32 Preferences storage to persist Wi-Fi credentials, animation timing parameters, countdown settings, timezone configuration, and power-management preferences across restarts.
+  
+  ### Firmware Deployment & Power Management
+  
+  * **Over-the-Air Updates:** Integrated the ESP32 Update framework to support browser-based firmware uploads, upload progress monitoring, validation, and automatic device restarting.
+  
+  * **Dynamic Power Management:** Implemented configurable Wi-Fi modem sleep and CPU frequency scaling, reducing processor frequency during idle periods while maintaining network availability.
+  
+  * **Runtime Diagnostics:** Exposed system information through dedicated API endpoints, including processor information, memory availability, network status, firmware version, uptime, and display state.
+  
+  ### Software Reliability & Validation
+  
+  * **Input Validation:** Implemented strict validation for incoming JSON requests, numerical parameters, animation timing, network credentials, dates, and timezone configurations.
+  
+  * **Memory-Conscious API Design:** Developed bounded JSON serialization using fixed-size buffers and a lightweight custom JSON parser to minimize external dependencies and control memory allocation.
+  
+  * **Modular Software Architecture:** Separated the firmware into independent components for display control, networking, persistent storage, time synchronization, animation management, power management, and HTTP communication.
+  
+  [View the project on GitHub](https://github.com/kylelevy/EspTraffic_Firmware)
+  `
+  },
+  {
     href: "https://github.com/kylelevy/DeskBuddy",
     title: "DeskBuddy",
     description:
-      "A lightweight ESP32 desktop companion with a cheerful OLED face, status screens, Wi-Fi provisioning, and a local web API.",
+    "A lightweight ESP32 desktop companion with a cheerful OLED face, status screens, Wi-Fi provisioning, and a local web API.",
     thumbnail: deskbuddyFace,
     images: [
       deskbuddyFace,
@@ -88,7 +172,7 @@ The project is split into modular firmware, a lightweight embedded Web UI, a JSO
     href: "",
     title: "AutoGPR: Autonomous Subsurface Surveying AMR",
     description:
-      `A fully autonomous rover which uses ground penetrating radar to detect 
+    `A fully autonomous rover which uses ground penetrating radar to detect 
       and classify subsurface features using an unsupervised machine learning
       model. The robot is controlled and monitored using a web dashboard 
       simplified for use by someone with no technical background in robotics.`,
